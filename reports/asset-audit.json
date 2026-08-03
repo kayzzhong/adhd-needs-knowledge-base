@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-08-03",
+  "projectRoot": "/Users/kayz/Desktop/ADHD需求/adhd-needs-knowledge-base",
+  "status": "passed",
+  "summary": {
+    "htmlFiles": 5,
+    "productionImages": 2,
+    "productionVideo": 0,
+    "productionAudio": 0,
+    "remainingExceptions": 0
+  },
+  "images": [
+    {
+      "path": "assets/hero_1280x720.jpg",
+      "role": "original fallback hero image",
+      "format": "jpeg",
+      "width": 1368,
+      "height": 768,
+      "sizeBytes": 210707,
+      "preservedOriginal": true,
+      "usedBy": ["adhd-needs-knowledge-base.html"]
+    },
+    {
+      "path": "assets/hero_1280x720.webp",
+      "role": "optimized primary hero image",
+      "format": "webp",
+      "width": 1368,
+      "height": 768,
+      "sizeBytes": 86752,
+      "derivedFrom": "assets/hero_1280x720.jpg",
+      "usedBy": ["adhd-needs-knowledge-base.html"]
+    }
+  ],
+  "optimizationActions": [
+    {
+      "source": "assets/hero_1280x720.jpg",
+      "output": "assets/hero_1280x720.webp",
+      "method": "Pillow WEBP quality=82 method=6",
+      "sizeReductionBytes": 123955,
+      "sizeReductionPercent": 58.8
+    }
+  ],
+  "exceptions": [],
+  "notes": [
+    "No production video or audio assets were found.",
+    "The first-screen hero image is sized for full-width display and now uses WebP with JPG fallback."
+  ]
+}

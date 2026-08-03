@@ -432,6 +432,46 @@
     color: var(--ink);
   }
 
+  /* Back button */
+  .back-btn {
+    position: fixed;
+    top: 1.25rem;
+    left: 1.25rem;
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1rem;
+    background: rgba(250, 248, 245, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--rule);
+    border-radius: 24px;
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 2px 10px rgba(45, 42, 38, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .back-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(45, 42, 38, 0.12);
+    color: var(--accent);
+  }
+  .back-btn .arrow {
+    font-size: 1rem;
+    line-height: 1;
+  }
+  @media (max-width: 640px) {
+    .back-btn {
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.78rem;
+    }
+  }
+
   /* Footer */
   footer {
     max-width: 1080px;
@@ -441,6 +481,16 @@
     text-align: center;
     color: var(--muted);
     font-size: 0.85rem;
+  }
+  footer .back-link {
+    display: block;
+    margin-bottom: 0.75rem;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  footer .back-link:hover {
+    text-decoration: underline;
   }
 
   /* Responsive */
@@ -454,13 +504,70 @@
     .framework-grid { grid-template-columns: repeat(2, 1fr); }
     .col-manifest, .col-pain, .col-need { width: auto; }
   }
+  /* Top Nav */
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .top-nav a {
+    color: rgba(250,248,245,0.55);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.65rem 1rem;
+    white-space: nowrap;
+    transition: color 0.2s, background 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+  .top-nav a:hover {
+    color: var(--bg);
+    background: rgba(255,255,255,0.05);
+  }
+  .top-nav a.active {
+    color: var(--bg);
+    border-bottom-color: var(--accent);
+  }
+  .top-nav .nav-home {
+    font-weight: 700;
+    color: var(--bg);
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
 </style>
 </head>
 <body>
 
+<!-- Top Navigation -->
+<nav class="top-nav">
+  <a href="index.html" class="nav-home">&#9664; 知识库首页</a>
+  <a href="adhd-needs-knowledge-base.html" class="active">ADHD</a>
+  <a href="asperger-needs-knowledge-base.html">阿斯伯格</a>
+  <a href="typical-needs-knowledge-base.html">普娃</a>
+  <a href="multidim-needs-spec.html">系统规格</a>
+</nav>
+
+<a href="https://www.lighthouseisland.online/" class="back-btn" title="返回灯塔小岛">
+  <span class="arrow">&#8592;</span>
+  <span>返回灯塔小岛</span>
+</a>
+
 <!-- Hero -->
 <div class="hero">
-  <img src="assets/hero_1280x720.jpg" alt="ADHD 儿童支持场景插画">
+  <picture>
+    <source srcset="assets/hero_1280x720.webp" type="image/webp">
+    <img src="assets/hero_1280x720.jpg" alt="ADHD 儿童支持场景插画">
+  </picture>
   <div class="hero-overlay">
     <span class="hero-tag">知识库 · 需求本质分析</span>
     <h1>ADHD 儿童需求本质知识库</h1>
@@ -1520,6 +1627,7 @@
 </div><!-- /container -->
 
 <footer>
+  <a href="https://www.lighthouseisland.online/" class="back-link">&#8592; 返回灯塔小岛</a>
   <p>ADHD 儿童需求本质知识库 · 面向小学生和初中生 ADHD / 执行功能困难孩子</p>
 </footer>
 

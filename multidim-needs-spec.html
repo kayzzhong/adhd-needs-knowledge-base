@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>多维需求分析系统 · 需求规格说明</title>
+<style>
+  :root {
+    --bg: #FAF8F5;
+    --bg2: #F0EDE8;
+    --ink: #2D2A26;
+    --muted: #7A756D;
+    --rule: #DDD8D0;
+    --accent: #E07A5F;
+    --accent2: #81B29A;
+    --accent3: #5B8DBE;
+    --accent4: #C9A96E;
+    --card-shadow: 0 2px 8px rgba(45,42,38,0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(224,122,95,0.15);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 0.75rem;
+  }
+  .hero p {
+    font-size: 0.95rem;
+    color: rgba(250,248,245,0.7);
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* Container */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+  }
+
+  /* TOC */
+  .toc {
+    background: var(--bg2);
+    border-radius: 12px;
+    padding: 2rem 2.5rem;
+    margin: 2.5rem 0 3rem;
+    border: 1px solid var(--rule);
+  }
+  .toc h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--ink);
+    border: none;
+    padding: 0;
+  }
+  .toc ol {
+    padding-left: 1.5rem;
+    columns: 2;
+    column-gap: 2rem;
+  }
+  .toc li {
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    break-inside: avoid;
+  }
+  .toc a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .toc a:hover { color: var(--accent2); }
+
+  /* Section */
+  section { margin-bottom: 3rem; }
+  .section-num {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--rule);
+  }
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 2rem 0 1rem;
+    color: var(--ink);
+  }
+  h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.75rem;
+    color: var(--accent);
+  }
+  p { margin-bottom: 1rem; }
+  strong { color: var(--ink); }
+
+  /* Callout */
+  .callout {
+    background: var(--bg2);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .callout.accent2 { border-left-color: var(--accent2); }
+  .callout.accent3 { border-left-color: var(--accent3); }
+  .callout p:last-child { margin-bottom: 0; }
+
+  /* Table */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    border-radius: 8px;
+    border: 1px solid var(--rule);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  thead { background: var(--bg2); }
+  th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    border-bottom: 2px solid var(--rule);
+    white-space: nowrap;
+  }
+  td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: rgba(224,122,95,0.03); }
+
+  /* Tags */
+  .tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    margin: 0.1rem;
+  }
+  .tag-done { background: rgba(129,178,154,0.15); color: var(--accent2); }
+  .tag-todo { background: rgba(224,122,95,0.12); color: var(--accent); }
+  .tag-ext { background: rgba(91,141,190,0.12); color: var(--accent3); }
+
+  /* Dimension card */
+  .dim-card {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    box-shadow: var(--card-shadow);
+  }
+  .dim-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .dim-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .dim-num.n2 { background: var(--accent2); }
+  .dim-num.n3 { background: var(--accent3); }
+  .dim-num.n4 { background: var(--accent4); }
+  .dim-num.n5 { background: var(--accent); }
+  .dim-num.n6 { background: var(--accent2); }
+  .dim-card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  .dim-card-meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-left: auto;
+  }
+
+  /* Example card */
+  .example-card {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    box-shadow: var(--card-shadow);
+  }
+  .example-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .example-chip {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
+    border-radius: 16px;
+    background: var(--bg2);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+  }
+  .example-chip.c1 { background: rgba(224,122,95,0.1); border-color: var(--accent); color: var(--accent); }
+  .example-chip.c2 { background: rgba(129,178,154,0.1); border-color: var(--accent2); color: var(--accent2); }
+  .example-chip.c3 { background: rgba(91,141,190,0.1); border-color: var(--accent3); color: var(--accent3); }
+  .example-chip.c4 { background: rgba(201,169,110,0.1); border-color: var(--accent4); color: var(--accent4); }
+  .example-chip.c5 { background: rgba(45,42,38,0.06); border-color: var(--muted); color: var(--muted); }
+  .example-chip.c6 { background: rgba(224,122,95,0.06); border-color: var(--accent); color: var(--ink); }
+
+  .example-step {
+    margin: 1.2rem 0;
+    padding: 1rem 1.2rem;
+    background: var(--bg2);
+    border-radius: 8px;
+    border-left: 3px solid var(--rule);
+  }
+  .example-step.s1 { border-left-color: var(--accent); }
+  .example-step.s2 { border-left-color: var(--accent3); }
+  .example-step.s3 { border-left-color: var(--accent2); }
+  .example-step.s4 { border-left-color: var(--accent4); }
+  .example-step-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .example-step-body { font-size: 0.92rem; }
+  .example-step-body p { margin-bottom: 0.5rem; }
+  .example-step-body p:last-child { margin-bottom: 0; }
+
+  .creative-output {
+    background: linear-gradient(135deg, rgba(224,122,95,0.06), rgba(129,178,154,0.06));
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+  }
+  .creative-output h4 {
+    color: var(--accent);
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+  .creative-output p { margin-bottom: 0.5rem; }
+  .creative-output p:last-child { margin-bottom: 0; }
+
+  /* Formula */
+  .formula-box {
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    margin: 1.5rem 0;
+    text-align: center;
+  }
+  .formula-box p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 0;
+  }
+
+  /* Divider */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 3rem 0;
+  }
+
+  /* Phase */
+  .phase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .phase-card {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 1.2rem;
+    border-top: 3px solid var(--accent);
+  }
+  .phase-card.p2 { border-top-color: var(--accent2); }
+  .phase-card.p3 { border-top-color: var(--accent3); }
+  .phase-card.p4 { border-top-color: var(--accent4); }
+  .phase-num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .phase-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0.3rem 0 0.5rem;
+  }
+  .phase-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  @media (max-width: 640px) {
+    .toc ol { columns: 1; }
+    .hero h1 { font-size: 1.5rem; }
+  }
+
+  /* Top Nav */
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .top-nav a {
+    color: rgba(250,248,245,0.55);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.65rem 1rem;
+    white-space: nowrap;
+    transition: color 0.2s, background 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+  .top-nav a:hover {
+    color: var(--bg);
+    background: rgba(255,255,255,0.05);
+  }
+  .top-nav a.active {
+    color: var(--bg);
+    border-bottom-color: var(--accent);
+  }
+  .top-nav .nav-home {
+    font-weight: 700;
+    color: var(--bg);
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Navigation -->
+<nav class="top-nav">
+  <a href="index.html" class="nav-home">&#9664; 知识库首页</a>
+  <a href="adhd-needs-knowledge-base.html">ADHD</a>
+  <a href="asperger-needs-knowledge-base.html">阿斯伯格</a>
+  <a href="typical-needs-knowledge-base.html">普娃</a>
+  <a href="multidim-needs-spec.html" class="active">系统规格</a>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <span class="hero-tag">需求规格说明 · v1.0</span>
+  <h1>多维需求分析系统</h1>
+  <p>让 AI 基于知识库，针对不同学习特点和痛点，通过多维交叉分析生成创意需求与解决方案</p>
+</header>
+
+<div class="container">
+
+<!-- TOC -->
+<nav class="toc">
+  <h2>目录导航</h2>
+  <ol>
+    <li><a href="#s1">系统概述</a></li>
+    <li><a href="#s2">维度体系设计</a></li>
+    <li><a href="#s3">变量因子矩阵</a></li>
+    <li><a href="#s4">多维选择机制</a></li>
+    <li><a href="#s5">交叉分析引擎</a></li>
+    <li><a href="#s6">输出规范</a></li>
+    <li><a href="#s7">知识库标签体系</a></li>
+    <li><a href="#s8">示例场景</a></li>
+    <li><a href="#s9">可扩展性设计</a></li>
+    <li><a href="#s10">实施路径</a></li>
+  </ol>
+</nav>
+
+<!-- ===== 一、系统概述 ===== -->
+<section id="s1">
+  <div class="section-num">第一章</div>
+  <h2>系统概述</h2>
+
+  <div class="callout">
+    <p><strong>一句话定义：</strong>用户通过多维度复选，抽取不同变量因子，系统交叉分析后输出针对该特定组合的<strong>需求本质</strong>、<strong>解决方案方向</strong>和<strong>创意需求</strong>。</p>
+  </div>
+
+  <h3>核心目标</h3>
+  <p>现有 ADHD 知识库已经完成了"外在表现 → 内在痛点 → 需求本质"的三层拆解。但每个孩子不是只有"ADHD"这一个标签——一个孩子可能同时是 ADHD + 视觉型学习者 + 小学三年级 + 正在写作业时遇到启动困难。不同维度的组合会产生<strong>单维度无法看见的交叉需求</strong>。</p>
+  <p>本系统的目标是：<strong>把知识库从"按类型查"升级为"按组合分析"</strong>，让 AI 能针对任意维度的交叉组合，生成特定的、有创意的需求和方案。</p>
+
+  <h3>系统能力</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>能力</th><th>描述</th><th>输入</th><th>输出</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>维度选择</td>
+          <td>用户从 6 个维度中复选变量因子</td>
+          <td>勾选的维度值</td>
+          <td>变量因子组合</td>
+        </tr>
+        <tr>
+          <td>交叉分析</td>
+          <td>系统对选中的维度做交叉分析，发现放大、补偿、矛盾等模式</td>
+          <td>变量因子组合</td>
+          <td>交叉需求洞察</td>
+        </tr>
+        <tr>
+          <td>需求生成</td>
+          <td>基于交叉分析，生成该组合特有的需求本质</td>
+          <td>交叉需求洞察</td>
+          <td>需求本质描述</td>
+        </tr>
+        <tr>
+          <td>方案匹配</td>
+          <td>根据帮助形态维度，匹配可行的解决方案方向</td>
+          <td>需求本质 + 帮助形态</td>
+          <td>解决方案方向</td>
+        </tr>
+        <tr>
+          <td>创意激发</td>
+          <td>综合所有维度，生成针对该组合的创新方案</td>
+          <td>全部选中维度</td>
+          <td>创意需求</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>与现有知识库的关系</h3>
+  <p>现有知识库是<strong>维度 1（ADHD）的完整内容</strong>，已覆盖年龄段、场景、执行功能和帮助形态的部分组合。本系统需要：</p>
+  <p>1. <strong>扩展内容</strong>：补充阿斯伯格、普娃、学习偏好等维度的知识库内容<br>
+  2. <strong>标签化</strong>：给现有内容打上多维标签，使其可被交叉检索<br>
+  3. <strong>引擎化</strong>：从"人工查表"升级为"AI 交叉分析 + 创意生成"</p>
+</section>
+
+<hr class="divider">
+
+<!-- ===== 二、维度体系设计 ===== -->
+<section id="s2">
+  <div class="section-num">第二章</div>
+  <h2>维度体系设计</h2>
+
+  <p>系统设 6 个正交维度，每个维度独立可选，维度之间可自由组合。维度设计遵循三个原则：<strong>正交性</strong>（维度之间不重叠）、<strong>可扩展性</strong>（随时新增维度值）、<strong>实用性</strong>（每个维度对需求分析有实际影响）。</p>
+
+  <!-- 维度1 -->
+  <div class="dim-card">
+    <div class="dim-card-header">
+      <span class="dim-num">1</span>
+      <span class="dim-card-title">孩子类型</span>
+      <span class="dim-card-meta">多选 · 可共病</span>
+    </div>
+    <p>定义孩子的神经发育特征。<strong>支持多选</strong>，因为 ADHD 和阿斯伯格等可以共病——一个孩子可能同时具有两种特征。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>类型</th><th>核心特征</th><th>对学习的影响</th><th>知识库状态</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ADHD</strong></td>
+            <td>执行功能缺陷：注意力、冲动、多动</td>
+            <td>启动困难、工作记忆弱、时间盲、情绪冲动</td>
+            <td><span class="tag tag-done">已完成</span></td>
+          </tr>
+          <tr>
+            <td><strong>阿斯伯格</strong></td>
+            <td>社交沟通困难、狭隘兴趣、感官敏感、刻板行为</td>
+            <td>社交规则理解困难、感官过载、灵活性差、对特定主题高度专注</td>
+            <td><span class="tag tag-todo">待建设</span></td>
+          </tr>
+          <tr>
+            <td><strong>普娃</strong></td>
+            <td>典型神经发育，无确诊障碍</td>
+            <td>仍有学习策略、习惯养成、动机管理等普适性需求</td>
+            <td><span class="tag tag-todo">待建设</span></td>
+          </tr>
+          <tr>
+            <td colspan="4"><span class="tag tag-ext">可扩展</span> ASD（自闭症谱系）、阅读障碍、书写障碍、数学障碍、感统失调、超常儿童、焦虑障碍……</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 维度2 -->
+  <div class="dim-card">
+    <div class="dim-card-header">
+      <span class="dim-num n2">2</span>
+      <span class="dim-card-title">年龄段</span>
+      <span class="dim-card-meta">单选</span>
+    </div>
+    <p>定义孩子所处的发展阶段。不同年龄段的核心发展任务、学业压力和自主性需求差异显著。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>阶段</th><th>年级/年龄</th><th>核心发展任务</th><th>知识库状态</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>学龄前</strong></td>
+            <td>3-6 岁</td>
+            <td>习惯建立、游戏化学习、情绪语言发展</td>
+            <td><span class="tag tag-todo">待建设</span></td>
+          </tr>
+          <tr>
+            <td><strong>小学低年级</strong></td>
+            <td>1-3 年级</td>
+            <td>基础学习习惯形成、规则内化、读写起步</td>
+            <td><span class="tag tag-done">已有</span></td>
+          </tr>
+          <tr>
+            <td><strong>小学高年级</strong></td>
+            <td>4-6 年级</td>
+            <td>自主学习过渡、同伴关系深化、学业难度爬升</td>
+            <td><span class="tag tag-done">已有</span></td>
+          </tr>
+          <tr>
+            <td><strong>初中</strong></td>
+            <td>7-9 年级</td>
+            <td>多学科多任务、青春期自主权、身份认同</td>
+            <td><span class="tag tag-done">已有</span></td>
+          </tr>
+          <tr>
+            <td colspan="4"><span class="tag tag-ext">可扩展</span> 高中（升学压力、深度自主学习、职业探索）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 维度3 -->
+  <div class="dim-card">
+    <div class="dim-card-header">
+      <span class="dim-num n3">3</span>
+      <span class="dim-card-title">学习偏好模式（双轴结构）</span>
+      <span class="dim-card-meta">双轴 · 各自多选</span>
+    </div>
+    <p>基于 VARK 模型和 Dunn &amp; Dunn 模型的调研结论，学习偏好采用<strong>双轴结构</strong>。轴 1 描述感官认知模态（信息用什么通道接收），轴 2 描述社交互动偏好（学习时偏好什么样的社交结构）。两个轴独立选择，产生 4×4=16 种有效组合。</p>
+
+    <h4 style="margin-top:1.2rem;">轴 1 · 感官认知模态（基于 VARK 模型）</h4>
+    <p style="font-size:0.85rem;color:var(--muted);">来源：Fleming &amp; Mills (1992)，VARK 官方定义仅此四种感官通道，明确不含社交维度。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>偏好类型</th><th>最有效的输入方式</th><th>关键特征</th><th>过载触发点</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>视觉型</strong></td>
+            <td>图表、颜色、空间布局、思维导图</td>
+            <td>对视觉信息敏感，"看一遍就记住"</td>
+            <td>大段纯文字、密集排版</td>
+          </tr>
+          <tr>
+            <td><strong>听觉型</strong></td>
+            <td>讲解、讨论、音频、口头指令</td>
+            <td>对语言信息敏感，"听一遍就理解"</td>
+            <td>只有书面指令无口头说明、噪音环境</td>
+          </tr>
+          <tr>
+            <td><strong>读写型</strong></td>
+            <td>文字阅读、笔记书写、列表整理</td>
+            <td>通过文字处理信息最高效，"写下来才清楚"</td>
+            <td>只有口头讲解无文字材料、口语化碎片信息</td>
+          </tr>
+          <tr>
+            <td><strong>体觉型</strong></td>
+            <td>动手操作、角色扮演、身体运动</td>
+            <td>需要身体参与才能维持注意，"做一遍才会"</td>
+            <td>长时间静坐、纯听讲无操作</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 style="margin-top:1.5rem;">轴 2 · 社交互动偏好（基于 Dunn &amp; Dunn 模型）</h4>
+    <p style="font-size:0.85rem;color:var(--muted);">来源：Dunn &amp; Dunn 学习风格模型的 Sociological 因素，是主流模型中唯一将"社交结构偏好"作为独立类别的模型。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>偏好类型</th><th>最有效的学习结构</th><th>关键特征</th><th>过载触发点</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>独自型</strong></td>
+            <td>独立学习，自我掌控节奏</td>
+            <td>独处时注意力最好，不需要外部监督</td>
+            <td>被迫小组协作、频繁被打断</td>
+          </tr>
+          <tr>
+            <td><strong>结对型</strong></td>
+            <td>一对一搭档学习</td>
+            <td>和一个人配合时最高效，责任感强</td>
+            <td>大群体中容易退缩或被忽视</td>
+          </tr>
+          <tr>
+            <td><strong>小组型</strong></td>
+            <td>3-6 人协作学习</td>
+            <td>在讨论和协作中被激发，互相带动</td>
+            <td>完全独立的长任务、缺乏同伴反馈</td>
+          </tr>
+          <tr>
+            <td><strong>导师型</strong></td>
+            <td>成人/老师直接指导下学习</td>
+            <td>需要权威人物的结构化引导和即时反馈</td>
+            <td>完全自主探索、缺乏明确方向</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout accent3">
+      <p><strong>为什么用双轴而不是单轴？</strong>调研发现，VARK 官方明确拒绝将"社交"纳入感官模态分类，认为二者性质不同（感官通道 vs 社会结构）。但 Dunn &amp; Dunn 模型证明社交互动偏好是可测量、有实际价值的独立维度。双轴设计既尊重了学术共识，又能满足"社交型学习者"的实际识别需求。交叉示例：视觉型 × 独自型 → 孩子独自看思维导图学习最高效；听觉型 × 小组型 → 孩子在小组讨论中学得最快。</p>
+    </div>
+
+    <div class="callout accent2">
+      <p><strong>学术争议说明：</strong>"学习风格匹配假说"（matching hypothesis）在学术界存在争议，Pashler 等 (2008) 的元分析显示匹配效应量极小。但学习<strong>偏好</strong>本身是真实的，VARK 官方也将其定位为"元认知反思工具"而非"教学必须匹配的固定标签"。本系统将学习偏好作为需求分析的<strong>输入变量之一</strong>，而非唯一决定因素。</p>
+    </div>
+  </div>
+
+  <!-- 维度4 -->
+  <div class="dim-card">
+    <div class="dim-card-header">
+      <span class="dim-num n4">4</span>
+      <span class="dim-card-title">场景</span>
+      <span class="dim-card-meta">多选</span>
+    </div>
+    <p>定义孩子遇到困难的具体情境。场景维度已在现有知识库中完整覆盖。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>场景</th><th>描述</th><th>知识库状态</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>课堂听讲</td><td>上课时的注意力维持和信息接收</td><td><span class="tag tag-done">已有</span></td></tr>
+          <tr><td>写作业</td><td>作业全链路：记得→找到→开始→写完→检查→提交</td><td><span class="tag tag-done">已有</span></td></tr>
+          <tr><td>考试</td><td>考试情境下的时间管理、焦虑、输出</td><td><span class="tag tag-done">已有</span></td></tr>
+          <tr><td>阅读</td><td>阅读理解、信息提取、持续阅读</td><td><span class="tag tag-done">已有</span></td></tr>
+          <tr><td>写作</td><td>从想法到文字的转换、结构组织</td><td><span class="tag tag-done">已有</span></td></tr>
+          <tr><td>社交</td><td>同伴交往、社交理解、冲突处理</td><td><span class="tag tag-done">已有</span></td></tr>
+          <tr><td>情绪管理</td><td>情绪识别、表达和调节</td><td><span class="tag tag-done">已有</span></td></tr>
+          <tr><td>早晨出门</td><td>起床到出门的全流程管理</td><td><span class="tag tag-done">已有</span></td></tr>
+          <tr><td>物品管理</td><td>物品整理、保管、找回</td><td><span class="tag tag-done">已有</span></td></tr>
+          <tr><td>电子产品使用</td><td>电子设备的使用管理和自控</td><td><span class="tag tag-done">已有</span></td></tr>
+          <tr><td colspan="3"><span class="tag tag-ext">可扩展</span> 睡眠、饮食、运动、课外活动、就医……</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 维度5 -->
+  <div class="dim-card">
+    <div class="dim-card-header">
+      <span class="dim-num n5">5</span>
+      <span class="dim-card-title">执行功能维度</span>
+      <span class="dim-card-meta">多选</span>
+    </div>
+    <p>定义孩子卡在哪个执行功能环节。这一维度来自现有知识库第一章的"执行功能八大卡点"。对于非 ADHD 类型，执行功能维度同样适用——普娃也可能在时间管理或自我监控上有困难，只是程度不同。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>功能</th><th>卡点描述</th><th>适用范围</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>启动</strong></td><td>从"想做"到"开始做"之间的行动鸿沟</td><td>全类型</td></tr>
+          <tr><td><strong>工作记忆</strong></td><td>信息暂存能力不足，听到的转头就忘</td><td>全类型</td></tr>
+          <tr><td><strong>计划/优先排序</strong></td><td>无法判断什么先做什么后做</td><td>全类型</td></tr>
+          <tr><td><strong>组织</strong></td><td>信息和物品缺乏结构化整理</td><td>全类型</td></tr>
+          <tr><td><strong>时间管理</strong></td><td>时间感知弱，无法估算任务用时</td><td>全类型</td></tr>
+          <tr><td><strong>情绪调节</strong></td><td>情绪反应强度大，难以回到基线</td><td>全类型</td></tr>
+          <tr><td><strong>自我监控</strong></td><td>不知道自己做得对不对、做完了没</td><td>全类型</td></tr>
+          <tr><td><strong>灵活性</strong></td><td>面对变化和切换时困难</td><td>全类型（阿斯伯格尤其突出）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 维度6 -->
+  <div class="dim-card">
+    <div class="dim-card-header">
+      <span class="dim-num n6">6</span>
+      <span class="dim-card-title">帮助形态</span>
+      <span class="dim-card-meta">多选</span>
+    </div>
+    <p>定义用户希望以什么形态获得帮助。需求本质不指向具体做法，而是揭示"帮助可以是什么形态"。用户可以指定想要的形态，系统据此过滤和匹配方案。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>形态</th><th>描述</th><th>示例</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>人</strong></td><td>人的直接支持</td><td>家长、老师、同伴、专业人士、教练</td></tr>
+          <tr><td><strong>软件</strong></td><td>数字工具和 AI 工具</td><td>App、网站、AI 助手、浏览器插件</td></tr>
+          <tr><td><strong>硬件</strong></td><td>物理设备和工具</td><td>计时器、降噪耳机、站立桌、重力毯</td></tr>
+          <tr><td><strong>规则/制度</strong></td><td>规则设计和制度安排</td><td>家庭规则、课堂规则、IEP、奖励系统</td></tr>
+          <tr><td><strong>环境改造</strong></td><td>物理环境的调整</td><td>光线调节、噪音控制、空间分区、视觉提示</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== 三、变量因子矩阵 ===== -->
+<section id="s3">
+  <div class="section-num">第三章</div>
+  <h2>变量因子矩阵</h2>
+
+  <p>下表汇总所有维度的变量因子，是系统的"数据库 schema"。每个知识库条目都需要标记所属的维度值。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>维度</th>
+          <th>变量因子</th>
+          <th>选择方式</th>
+          <th>因子数</th>
+          <th>知识库状态</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 孩子类型</strong></td>
+          <td>ADHD · 阿斯伯格 · 普娃</td>
+          <td>多选（可共病）</td>
+          <td>3（可扩展）</td>
+          <td><span class="tag tag-done">ADHD</span> <span class="tag tag-todo">阿斯</span> <span class="tag tag-todo">普娃</span></td>
+        </tr>
+        <tr>
+          <td><strong>2. 年龄段</strong></td>
+          <td>学龄前 · 小学低 · 小学高 · 初中</td>
+          <td>单选</td>
+          <td>4（可扩展）</td>
+          <td><span class="tag tag-done">小学</span> <span class="tag tag-done">初中</span> <span class="tag tag-todo">学龄前</span></td>
+        </tr>
+        <tr>
+          <td><strong>3. 学习偏好</strong></td>
+          <td>轴1(感官): 视觉·听觉·读写·体觉 / 轴2(社交): 独自·结对·小组·导师</td>
+          <td>双轴各多选</td>
+          <td>4+4=8（16种组合）</td>
+          <td><span class="tag tag-done">框架已定</span> <span class="tag tag-todo">内容待建</span></td>
+        </tr>
+        <tr>
+          <td><strong>4. 场景</strong></td>
+          <td>课堂 · 作业 · 考试 · 阅读 · 写作 · 社交 · 情绪 · 早晨 · 物品 · 电子产品</td>
+          <td>多选</td>
+          <td>10（可扩展）</td>
+          <td><span class="tag tag-done">全部已有</span></td>
+        </tr>
+        <tr>
+          <td><strong>5. 执行功能</strong></td>
+          <td>启动 · 记忆 · 计划 · 组织 · 时间 · 情绪 · 监控 · 灵活性</td>
+          <td>多选</td>
+          <td>8</td>
+          <td><span class="tag tag-done">ADHD 视角已有</span></td>
+        </tr>
+        <tr>
+          <td><strong>6. 帮助形态</strong></td>
+          <td>人 · 软件 · 硬件 · 规则 · 环境</td>
+          <td>多选</td>
+          <td>5</td>
+          <td><span class="tag tag-done">已有方向</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <p><strong>组合空间：</strong>6 个维度的变量因子可以产生数千种有效组合。系统不需要预先穷举所有组合，而是通过交叉分析引擎<strong>动态生成</strong>每种组合的需求和方案。这也意味着——AI 的创意生成能力是系统的核心，而不是静态查表。</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== 四、多维选择机制 ===== -->
+<section id="s4">
+  <div class="section-num">第四章</div>
+  <h2>多维选择机制</h2>
+
+  <h3>选择规则</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>维度</th><th>必选/可选</th><th>选择方式</th><th>约束</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>孩子类型</td><td><strong>必选</strong></td><td>多选</td><td>至少选 1 个</td></tr>
+        <tr><td>年龄段</td><td><strong>必选</strong></td><td>单选</td><td>只能选 1 个</td></tr>
+        <tr><td>学习偏好</td><td>可选</td><td>多选</td><td>不选则输出通用型方案</td></tr>
+        <tr><td>场景</td><td>可选</td><td>多选</td><td>不选则输出全场景概览</td></tr>
+        <tr><td>执行功能</td><td>可选</td><td>多选</td><td>不选则系统自动推断</td></tr>
+        <tr><td>帮助形态</td><td>可选</td><td>多选</td><td>不选则输出全部形态</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>组合逻辑</h3>
+  <p>用户选择的维度值构成一个<strong>查询条件</strong>，系统按以下逻辑处理：</p>
+  <p><strong>1. 过滤</strong>：从知识库中筛选出匹配所有选中维度值的条目<br>
+  <strong>2. 合并</strong>：将各维度的需求合并，去重并标注来源维度<br>
+  <strong>3. 交叉</strong>：分析维度之间的交叉效应（放大/补偿/矛盾）<br>
+  <strong>4. 生成</strong>：基于交叉分析结果，生成该组合特有的需求本质和创意方案</p>
+
+  <div class="callout accent2">
+    <p><strong>权重调节（高级功能）：</strong>用户可以对维度加权。例如"以 ADHD 为主，阿斯特征为辅"，系统会优先输出 ADHD 相关需求，同时标注阿斯特有的交叉影响。权重不影响过滤，只影响排序和详略。</p>
+  </div>
+
+  <h3>智能推断</h3>
+  <p>当用户未选某些可选维度时，系统可以基于已选维度<strong>智能推断</strong>：</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>未选维度</th><th>推断逻辑</th><th>示例</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>执行功能</td><td>根据孩子类型 + 场景推断最可能的卡点</td><td>ADHD + 写作业 → 推断"启动""工作记忆"</td></tr>
+        <tr><td>学习偏好</td><td>不推断，输出通用型方案</td><td>—</td></tr>
+        <tr><td>帮助形态</td><td>不推断，输出全部 5 种形态的方案方向</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== 五、交叉分析引擎 ===== -->
+<section id="s5">
+  <div class="section-num">第五章</div>
+  <h2>交叉分析引擎</h2>
+
+  <p>交叉分析引擎是系统的核心。它不只是"查表"，而是<strong>动态推理</strong>——根据维度组合，发现单维度无法看见的需求。</p>
+
+  <h3>三步分析流程</h3>
+
+  <h4>第一步：单维度需求提取</h4>
+  <p>对每个选中的维度值，从知识库中提取相关需求。这一步是"每个维度单独看，孩子有什么痛点"。</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>维度值</th><th>提取的需求（示例）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>ADHD</td><td>启动困难、注意力维持弱、工作记忆不足、时间盲、情绪冲动</td></tr>
+        <tr><td>视觉型</td><td>需要视觉化信息呈现、大段文字过载、颜色和图表辅助理解</td></tr>
+        <tr><td>写作业</td><td>作业链路长（记得→找到→开始→写完→检查→提交）、每环都可能断</td></tr>
+        <tr><td>启动</td><td>需要外部力量把"意图"转化为"第一步行动"，第一步必须极小</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>第二步：跨维度交叉分析</h4>
+  <p>分析不同维度的组合效应。这是引擎的核心——发现单维度看不到的需求。交叉分析有三种模式：</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>交叉模式</th><th>定义</th><th>识别方法</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>交叉放大</strong></td>
+          <td>两个维度的痛点叠加，使挑战倍增</td>
+          <td>找两个维度的痛点是否有"共同恶化因子"</td>
+        </tr>
+        <tr>
+          <td><strong>交叉补偿</strong></td>
+          <td>一个维度的优势可以补偿另一个维度的弱点</td>
+          <td>找优势维度的特征是否能转化为弱势维度的支持手段</td>
+        </tr>
+        <tr>
+          <td><strong>交叉矛盾</strong></td>
+          <td>两个维度的需求方向冲突，需要折中设计</td>
+          <td>找需求中是否有互相拉扯的方向</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout accent3">
+    <p><strong>交叉放大示例：</strong>ADHD（注意力被新刺激劫持）× 体觉型（需要身体运动才能维持注意）× 课堂听讲（要求静坐）。三个维度叠加 → 孩子既需要动又必须坐着，注意力在"想动"和"听讲"之间被撕扯。单看任何一个维度都看不到这个矛盾。</p>
+  </div>
+
+  <div class="callout accent2">
+    <p><strong>交叉补偿示例：</strong>阿斯伯格（社交规则理解困难）× 视觉型（对视觉信息敏感）。视觉优势可以补偿社交困难 → 用漫画/图表形式展示社交规则，把隐性的社交规则"显性化""视觉化"，让视觉型学习者更容易掌握。</p>
+  </div>
+
+  <h4>第三步：创意需求生成</h4>
+  <p>基于交叉分析结果，生成针对该特定组合的创新方案。创意生成的核心逻辑：</p>
+
+  <div class="formula-box">
+    <p>创意需求 = 交叉洞察 × 帮助形态 × 场景约束 × 年龄适配</p>
+  </div>
+
+  <p>生成过程遵循以下规则：</p>
+  <p><strong>1. 形态匹配</strong>：如果用户选了"软件"，方案必须是软件形态；如果选了"环境改造"，方案必须是环境改造<br>
+  <strong>2. 场景嵌入</strong>：方案必须嵌入到选中场景的具体流程中，而非泛泛而谈<br>
+  <strong>3. 年龄适配</strong>：方案的复杂度、自主性要求必须匹配年龄段<br>
+  <strong>4. 本质优先</strong>：方案必须回应需求本质，而非直接跳到做法——先说"需要什么类型的帮助"，再说"帮助长什么样"</p>
+</section>
+
+<hr class="divider">
+
+<!-- ===== 六、输出规范 ===== -->
+<section id="s6">
+  <div class="section-num">第六章</div>
+  <h2>输出规范</h2>
+
+  <p>系统对每次分析输出三层结果，从本质到创意逐步具体化。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>输出层</th><th>名称</th><th>回答的问题</th><th>具体程度</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>第一层</td>
+          <td><strong>需求本质</strong></td>
+          <td>这个组合下的孩子需要什么类型的帮助？</td>
+          <td>本质层面，不指向具体做法</td>
+        </tr>
+        <tr>
+          <td>第二层</td>
+          <td><strong>解决方案方向</strong></td>
+          <td>帮助可以以什么形态实现？</td>
+          <td>方向层面，描述形态和机制</td>
+        </tr>
+        <tr>
+          <td>第三层</td>
+          <td><strong>创意需求</strong></td>
+          <td>针对这个特定组合，有什么创新方案？</td>
+          <td>具体方案，有场景嵌入和细节</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>单条输出格式</h3>
+  <div class="callout">
+    <p><strong>【需求本质】</strong>一句话描述这个维度组合下的核心需求类型。</p>
+    <p><strong>【交叉洞察】</strong>说明哪些维度的交叉产生了这个需求（标注放大/补偿/矛盾）。</p>
+    <p><strong>【解决方案方向】</strong>描述帮助可以以什么形态实现，2-3 个方向。</p>
+    <p><strong>【创意需求】</strong>一个具体的、嵌入场景的创新方案描述，包含名称、机制和适用说明。</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== 七、知识库标签体系 ===== -->
+<section id="s7">
+  <div class="section-num">第七章</div>
+  <h2>知识库标签体系</h2>
+
+  <p>现有知识库的每一条目（每张表的每一行）都需要打上多维标签，才能被交叉检索。标签体系是连接"知识库内容"和"分析引擎"的桥梁。</p>
+
+  <h3>标签 schema</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>字段</th><th>类型</th><th>必填</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>child_type</td><td>数组</td><td>是</td><td>["ADHD", "Asperger", "Typical"]</td></tr>
+        <tr><td>age_group</td><td>数组</td><td>是</td><td>["preschool", "primary_low", "primary_high", "middle_school"]</td></tr>
+        <tr><td>learning_style</td><td>数组</td><td>否</td><td>["visual", "auditory", "kinesthetic", "read_write", "mixed"]</td></tr>
+        <tr><td>scenario</td><td>数组</td><td>是</td><td>["classroom", "homework", "exam", ...]</td></tr>
+        <tr><td>executive_function</td><td>数组</td><td>否</td><td>["initiation", "working_memory", "planning", ...]</td></tr>
+        <tr><td>help_format</td><td>数组</td><td>否</td><td>["human", "software", "hardware", "rule", "environment"]</td></tr>
+        <tr><td>manifestation</td><td>文本</td><td>是</td><td>外在表现</td></tr>
+        <tr><td>pain_point</td><td>文本</td><td>是</td><td>内在痛点</td></tr>
+        <tr><td>essential_need</td><td>文本</td><td>是</td><td>需求本质</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout accent2">
+    <p><strong>标签策略：</strong>现有 ADHD 知识库的内容默认标记 <code>child_type=["ADHD"]</code>。对于阿斯伯格和普娃也适用的条目（如"启动困难"），可以追加标记 <code>child_type=["ADHD","Asperger","Typical"]</code>。这使得同一条目可以在多种孩子类型的分析中被检索到。</p>
+  </div>
+
+  <h3>learning_style 标签的特殊处理</h3>
+  <p>现有条目大部分没有学习偏好标签。处理策略：</p>
+  <p><strong>1. 通用条目</strong>：不标 learning_style，在所有偏好下都能被检索到<br>
+  <strong>2. 偏好特定条目</strong>：新增条目时，如果该需求与特定学习偏好强相关，则标记<br>
+  <strong>3. 引擎推断</strong>：分析引擎在输出时，会根据用户选的学习偏好对通用条目做"偏好适配"——即把通用需求翻译成偏好特定的形态</p>
+</section>
+
+<hr class="divider">
+
+<!-- ===== 八、示例场景 ===== -->
+<section id="s8">
+  <div class="section-num">第八章</div>
+  <h2>示例场景</h2>
+
+  <p>以下 4 个示例展示系统如何从维度选择到创意输出的完整流程。</p>
+
+  <!-- 示例1 -->
+  <div class="example-card">
+    <div class="example-header">
+      <span class="example-chip c1">ADHD</span>
+      <span class="example-chip c2">小学低年级</span>
+      <span class="example-chip c3">视觉型</span>
+      <span class="example-chip c5">写作业</span>
+      <span class="example-chip c5">启动</span>
+      <span class="example-chip c6">软件</span>
+    </div>
+
+    <div class="example-step s1">
+      <div class="example-step-label">第一步 · 单维度需求提取</div>
+      <div class="example-step-body">
+        <p><strong>ADHD →</strong> 从"想做"到"开始做"之间存在行动鸿沟，大脑缺少自动启动机制</p>
+        <p><strong>小学低年级 →</strong> 作业习惯形成期，需要外部结构建立 routine</p>
+        <p><strong>视觉型 →</strong> 对视觉信息敏感，但大段文字会过载</p>
+        <p><strong>写作业 →</strong> 作业链路第一环就是"开始"，卡在这里后面全断</p>
+        <p><strong>启动 →</strong> 需要外部力量把意图转化为第一步行动，且第一步必须极小</p>
+      </div>
+    </div>
+
+    <div class="example-step s2">
+      <div class="example-step-label">第二步 · 跨维度交叉分析</div>
+      <div class="example-step-body">
+        <p><strong>交叉放大：</strong>ADHD（启动鸿沟大）× 小学低年级（还没形成 routine）→ 启动困难被放大，因为既没有内在机制也没有外在习惯</p>
+        <p><strong>交叉补偿：</strong>视觉型 × 启动 → 可以用视觉信号替代语言/文字指令来触发启动，降低认知门槛</p>
+        <p><strong>交叉矛盾：</strong>视觉型（需要视觉提示）× ADHD（注意力被复杂视觉刺激劫持）→ 视觉提示必须极简，否则反而成为干扰</p>
+      </div>
+    </div>
+
+    <div class="example-step s3">
+      <div class="example-step-label">第三步 · 创意需求生成</div>
+      <div class="example-step-body">
+        <p><strong>形态匹配：</strong>软件 → 方案必须是数字工具</p>
+        <p><strong>场景嵌入：</strong>写作业 → 方案嵌入到"放学回家→开始写作业"的流程</p>
+        <p><strong>年龄适配：</strong>小学低年级 → 界面极简，几乎不需要阅读</p>
+      </div>
+    </div>
+
+    <div class="creative-output">
+      <h4>输出结果</h4>
+      <p><strong>【需求本质】</strong>视觉化极简启动桥接——用一个视觉信号（大图标）触发"开始写作业"的行动，无需阅读文字指令，无需复杂操作。</p>
+      <p><strong>【交叉洞察】</strong>ADHD × 视觉型（补偿：视觉信号替代语言指令）× ADHD × 视觉型（矛盾：视觉提示必须极简否则过载）→ 需要的是"一个图标的触发器"，不是"一张漂亮的任务清单"。</p>
+      <p><strong>【解决方案方向】</strong>① 极简启动 App：首页只有一个大按钮，点击后展示当前作业的图标化分解；② 视觉计时器 + 图标任务卡的组合，每个子任务配一个图标，完成后图标变色。</p>
+      <p><strong>【创意需求】</strong><strong>"作业冒险地图"</strong>——把每天作业变成一张探险地图，每个作业是一个关卡，用角色和故事线增加趣味。首页只有一个大大的"出发"按钮（极简启动），点击后展示今天关卡的图标列表（视觉化任务分解）。每完成一关，角色在地图上前进一格，用动画和音效反馈（缩短反馈周期）。关卡难度递增但每关都很短（降低启动成本）。适合小学低年级 ADHD 视觉型孩子，界面几乎不需要阅读文字。</p>
+    </div>
+  </div>
+
+  <!-- 示例2 -->
+  <div class="example-card">
+    <div class="example-header">
+      <span class="example-chip c1">阿斯伯格</span>
+      <span class="example-chip c2">初中</span>
+      <span class="example-chip c3">听觉型</span>
+      <span class="example-chip c5">社交</span>
+      <span class="example-chip c5">灵活性</span>
+      <span class="example-chip c6">人</span>
+    </div>
+
+    <div class="example-step s1">
+      <div class="example-step-label">第一步 · 单维度需求提取</div>
+      <div class="example-step-body">
+        <p><strong>阿斯伯格 →</strong> 社交规则理解困难，难以解读非语言信号，对社交情境缺乏直觉</p>
+        <p><strong>初中 →</strong> 社交复杂度急剧上升：小团体、暧昧信号、线上线下混合、同伴评价高度重要</p>
+        <p><strong>听觉型 →</strong> 通过语言信息学习最高效，听对话比看文字更容易理解</p>
+        <p><strong>社交 →</strong> 需要预先体验各种社交情境，建立"该怎么做"的应对储备</p>
+        <p><strong>灵活性 →</strong> 面对意外社交变化时困难，需要预案和缓冲</p>
+      </div>
+    </div>
+
+    <div class="example-step s2">
+      <div class="example-step-label">第二步 · 跨维度交叉分析</div>
+      <div class="example-step-body">
+        <p><strong>交叉放大：</strong>阿斯伯格（社交直觉弱）× 初中（社交复杂度飙升）→ 社交挑战被急剧放大，小学的"直接说就好"策略不再适用</p>
+        <p><strong>交叉补偿：</strong>听觉型 × 阿斯伯格 → 可以用音频对话来"预演"社交场景，把隐性社交规则显性化为可听的脚本</p>
+        <p><strong>交叉放大：</strong>阿斯伯格（灵活性差）× 社交（充满意外）→ 社交场景的不确定性是最大的压力源，需要"如果……就……"的预案系统</p>
+      </div>
+    </div>
+
+    <div class="example-step s3">
+      <div class="example-step-label">第三步 · 创意需求生成</div>
+      <div class="example-step-body">
+        <p><strong>形态匹配：</strong>人 → 方案涉及真人参与（但可以是录制的人声）</p>
+        <p><strong>场景嵌入：</strong>社交 → 方案嵌入到初中生日常社交情境</p>
+        <p><strong>年龄适配：</strong>初中 → 内容需要接近真实社交复杂度，不能幼稚化</p>
+      </div>
+    </div>
+
+    <div class="creative-output">
+      <h4>输出结果</h4>
+      <p><strong>【需求本质】</strong>听觉化社交情境预演系统——通过真实感的音频对话，让阿斯伯格初中生在安全环境中"听"到各种社交场景的展开和应对。</p>
+      <p><strong>【交叉洞察】</strong>阿斯伯格 × 听觉型（补偿：把社交规则从"看不懂的现场"变成"听得懂的剧本"）× 阿斯伯格 × 灵活性（放大：需要"如果……就……"的分支结构来应对社交不确定性）。</p>
+      <p><strong>【解决方案方向】</strong>① 社交情境音频剧本：由真人录制，包含对话、旁白和事后分析；② 社交预案卡片：以音频形式录制"如果遇到 X 情况，你可以说 Y"，配合随身播放。</p>
+      <p><strong>【创意需求】</strong><strong>"社交播客"</strong>——一系列 5 分钟短音频节目，每集讲解一个初中社交情境（如"被同学排挤""小组合作意见不合""被起外号"）。每集结构：先播放一段真实感的对话场景（让人代入），然后由一位"社交向导"用旁白拆解这个场景中发生了什么、对方可能在想什么、有哪 3 种应对方式及各自后果。最后留一个"如果你遇到……"的思考题。听觉型孩子通过反复听来内化社交脚本，建立应对储备。由真人录制和引导（满足"人"的形态），但孩子可以在安全环境中独自反复听（降低社交压力）。</p>
+    </div>
+  </div>
+
+  <!-- 示例3 -->
+  <div class="example-card">
+    <div class="example-header">
+      <span class="example-chip c1">普娃</span>
+      <span class="example-chip c2">小学高年级</span>
+      <span class="example-chip c3">体觉型</span>
+      <span class="example-chip c5">课堂听讲</span>
+      <span class="example-chip c5">工作记忆</span>
+      <span class="example-chip c6">硬件</span>
+    </div>
+
+    <div class="example-step s1">
+      <div class="example-step-label">第一步 · 单维度需求提取</div>
+      <div class="example-step-body">
+        <p><strong>普娃 →</strong> 无神经发育障碍，但课堂 40 分钟持续听讲仍有挑战</p>
+        <p><strong>小学高年级 →</strong> 课堂信息量增加，概念更抽象，对信息处理能力要求更高</p>
+        <p><strong>体觉型 →</strong> 需要身体参与才能维持注意，纯听讲容易走神</p>
+        <p><strong>课堂听讲 →</strong> 需要在坐着的前提下维持注意力和处理信息</p>
+        <p><strong>工作记忆 →</strong> 信息暂存能力有限，听到的转头就忘，尤其长段落讲解</p>
+      </div>
+    </div>
+
+    <div class="example-step s2">
+      <div class="example-step-label">第二步 · 跨维度交叉分析</div>
+      <div class="example-step-body">
+        <p><strong>交叉补偿：</strong>体觉型 × 工作记忆 → 手部操作可以辅助信息暂存（"动手记"比"用脑记"更稳定），体觉需求和工作记忆需求可以同一个动作解决</p>
+        <p><strong>交叉放大：</strong>体觉型 × 课堂听讲 → 需要动但必须坐着，注意力在"想动"和"听讲"之间被撕扯</p>
+        <p><strong>交叉补偿：</strong>普娃 × 硬件 → 不需要医疗级支持，普通低门槛工具即可，降低了方案的复杂度和成本</p>
+      </div>
+    </div>
+
+    <div class="example-step s3">
+      <div class="example-step-label">第三步 · 创意需求生成</div>
+      <div class="example-step-body">
+        <p><strong>形态匹配：</strong>硬件 → 方案必须是物理工具</p>
+        <p><strong>场景嵌入：</strong>课堂听讲 → 方案在课桌上使用，不影响课堂秩序</p>
+        <p><strong>年龄适配：</strong>小学高年级 → 工具需要足够"成熟"，不能像玩具</p>
+      </div>
+    </div>
+
+    <div class="creative-output">
+      <h4>输出结果</h4>
+      <p><strong>【需求本质】</strong>体觉化信息暂存——通过手部操作来同时满足"需要动"和"需要记"两个需求，让体觉参与成为工作记忆的外部扩展。</p>
+      <p><strong>【交叉洞察】</strong>体觉型 × 工作记忆（补偿：动手即记忆，一个动作同时解决两个需求）× 体觉型 × 课堂听讲（矛盾：需要动但不能影响课堂秩序 → 只能是"微运动"）。</p>
+      <p><strong>【解决方案方向】</strong>① 可操作的桌面笔记工具：通过移动实体标记来记录课堂要点；② 触觉反馈装置：如捏球、弹力带，让手有事可做，释放体觉需求同时不打扰他人。</p>
+      <p><strong>【创意需求】</strong><strong>"触感笔记板"</strong>——一块 A4 大小的磁吸板，配有彩色磁贴和图标卡片。孩子在听课时通过移动磁贴来标记关键词和概念关系：新概念放一张磁贴，概念之间的关联用连线磁贴连接，重要内容用红色磁贴标记。手部操作满足体觉需求（微运动），磁贴排列就是可视化的课堂笔记（外部化工作记忆），课后可以把磁贴排列拍照存档。磁吸板平铺在课桌上不影响他人，操作无声。适合小学高年级体觉型孩子，工具足够"工具感"不像玩具。</p>
+    </div>
+  </div>
+
+  <!-- 示例4 -->
+  <div class="example-card">
+    <div class="example-header">
+      <span class="example-chip c1">ADHD</span>
+      <span class="example-chip c1">阿斯伯格</span>
+      <span class="example-chip c2">小学高年级</span>
+      <span class="example-chip c3">混合型</span>
+      <span class="example-chip c5">情绪管理</span>
+      <span class="example-chip c5">情绪调节</span>
+      <span class="example-chip c6">环境改造</span>
+    </div>
+
+    <div class="example-step s1">
+      <div class="example-step-label">第一步 · 单维度需求提取</div>
+      <div class="example-step-body">
+        <p><strong>ADHD →</strong> 情绪冲动，情绪反应快且强烈，难以踩刹车</p>
+        <p><strong>阿斯伯格 →</strong> 感官敏感（光线、声音、触觉），感官过载可触发情绪崩溃；情绪识别困难，不知道自己"怎么了"</p>
+        <p><strong>小学高年级 →</strong> 学业压力增加，同伴评价敏感，情绪触发点增多</p>
+        <p><strong>混合型 →</strong> 不同情境下信息接收偏好不同，情绪高峰时语言通道可能关闭</p>
+        <p><strong>情绪管理 →</strong> 需要在情绪高峰时提供降温路径</p>
+        <p><strong>情绪调节 →</strong> 需要从情绪高峰回到基线的能力</p>
+      </div>
+    </div>
+
+    <div class="example-step s2">
+      <div class="example-step-label">第二步 · 跨维度交叉分析</div>
+      <div class="example-step-body">
+        <p><strong>交叉放大：</strong>ADHD（情绪冲动）× 阿斯伯格（感官过载触发）→ 情绪触发点更多（感官即可触发），反应更强烈（冲动叠加），且孩子自己更难识别原因（阿斯的情绪识别困难）</p>
+        <p><strong>交叉补偿：</strong>环境改造 × 阿斯伯格（感官敏感）→ 控制环境中的感官输入本身就是降温手段——减少刺激源 = 减少情绪燃料</p>
+        <p><strong>交叉矛盾：</strong>ADHD（需要快速降温）× 阿斯伯格（需要可预测的、固定流程的降温）→ 降温方式必须既快速又可预测，不能是随机的新刺激</p>
+        <p><strong>交叉补偿：</strong>混合型 × 情绪调节 → 情绪高峰时语言通道关闭，需要非语言的、感官层面的降温路径</p>
+      </div>
+    </div>
+
+    <div class="example-step s3">
+      <div class="example-step-label">第三步 · 创意需求生成</div>
+      <div class="example-step-body">
+        <p><strong>形态匹配：</strong>环境改造 → 方案必须是物理环境调整</p>
+        <p><strong>场景嵌入：</strong>情绪管理 → 方案嵌入到"情绪开始上升→需要降温"的流程</p>
+        <p><strong>年龄适配：</strong>小学高年级 → 孩子可以自主使用，不需要全程成人陪同</p>
+      </div>
+    </div>
+
+    <div class="creative-output">
+      <h4>输出结果</h4>
+      <p><strong>【需求本质】</strong>感官友好的情绪降温空间——一个可控感官输入的物理环境，让 ADHD + 阿斯伯格孩子在情绪上升时主动进入，通过环境本身完成降温，不需要语言沟通。</p>
+      <p><strong>【交叉洞察】</strong>ADHD × 阿斯伯格（放大：情绪触发更多更烈）× 阿斯伯格 × 环境改造（补偿：控制感官输入即降温）× ADHD × 阿斯伯格（矛盾：降温方式必须既快又可预测）× 混合型 × 情绪调节（补偿：非语言、感官层面的降温路径）。</p>
+      <p><strong>【解决方案方向】</strong>① 教室/家中设置"情绪充电站"：半封闭空间，配备可控灯光、降噪材料和触感安抚物品；② 感官调节角：一个固定角落，放有不同触感的物品（重力毯、捏捏球、毛绒玩具），孩子可以自由选择。</p>
+      <p><strong>【创意需求】</strong><strong>"感官充电舱"</strong>——一个半封闭的小空间（可以用屏风或隔音帘围出），内部配备：可调节的柔和暖光灯（孩子可以自己调暗）、降噪墙面材料、一张有重力毯的小垫子、几个不同触感的安抚物品（捏捏球、光滑石头、毛绒玩具）。入口处有一个简单的三色情绪指示灯（绿=还好 / 黄=有点烦 / 红=需要静一静），孩子进入前按一下当前状态。空间内没有任何文字指令或语言要求——降温完全通过感官环境的改变来完成。空间是固定的、可预测的（满足阿斯伯格需求），进入即可使用（满足 ADHD 的快速需求），全程非语言（满足混合型在情绪高峰时的需求）。孩子可以在情绪 3-4 分时主动进入（预防性），也可以在 8-9 分时被引导进入（应急性）。适合小学高年级，孩子能自主使用。</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== 九、可扩展性设计 ===== -->
+<section id="s9">
+  <div class="section-num">第九章</div>
+  <h2>可扩展性设计</h2>
+
+  <p>系统的 6 个维度都不是封闭的。用户明确要求"后续继续增加"，因此扩展性是核心设计约束。</p>
+
+  <h3>扩展类型</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>扩展类型</th><th>操作</th><th>影响范围</th><th>示例</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>新增维度值</strong></td>
+          <td>在现有维度中添加新的变量因子</td>
+          <td>仅影响该维度</td>
+          <td>孩子类型新增"阅读障碍"；学习偏好新增"社交型"</td>
+        </tr>
+        <tr>
+          <td><strong>新增维度</strong></td>
+          <td>添加全新的正交维度</td>
+          <td>影响标签体系和选择界面</td>
+          <td>新增"家庭支持度"维度（高/中/低）</td>
+        </tr>
+        <tr>
+          <td><strong>新增知识库内容</strong></td>
+          <td>为新维度值补充知识库条目</td>
+          <td>仅影响该维度值的检索结果</td>
+          <td>为"阿斯伯格"编写完整的痛点-需求条目</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>扩展流程</h3>
+  <p><strong>1. 定义维度值</strong>：明确新值的定义、核心特征和与其他值的区别<br>
+  <strong>2. 编写知识库</strong>：按照"外在表现 → 内在痛点 → 需求本质"的结构编写条目<br>
+  <strong>3. 打标签</strong>：为每条新内容标记所属维度值<br>
+  <strong>4. 交叉测试</strong>：将新值与已有维度值组合，验证交叉分析是否产生合理输出<br>
+  <strong>5. 上线</strong>：新值出现在选择界面中，用户可以勾选</p>
+
+  <div class="callout">
+    <p><strong>向后兼容：</strong>新增维度值不会影响已有条目的检索。已有条目如果不标记新维度值，在选中该新值时不会被检索到——这是预期行为，因为已有内容确实不覆盖新类型。系统会在结果中标注"该组合暂无知识库条目，以下为 AI 推理生成"。</p>
+  </div>
+
+  <h3>潜在新增维度（远期）</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>候选维度</th><th>变量因子（示例）</th><th>价值</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>家庭支持度</td><td>高 · 中 · 低</td><td>影响"人"这一帮助形态的可行性</td></tr>
+        <tr><td>学校包容度</td><td>高 · 中 · 低</td><td>影响"规则/制度"和"环境改造"的可行性</td></tr>
+        <tr><td>干预历史</td><td>未干预 · 药物 · 行为训练 · 多模态</td><td>影响需求优先级和方案适配</td></tr>
+        <tr><td>共病情况</td><td>焦虑 · 抑郁 · 对立违抗 · 学习障碍</td><td>影响需求本质和方案选择</td></tr>
+        <tr><td>技术接受度</td><td>高 · 中 · 低</td><td>影响"软件"和"硬件"方案的可行性</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== 十、实施路径 ===== -->
+<section id="s10">
+  <div class="section-num">第十章</div>
+  <h2>实施路径</h2>
+
+  <p>系统建设分 4 个阶段，每个阶段产出可独立验证的成果。</p>
+
+  <div class="phase-grid">
+    <div class="phase-card">
+      <div class="phase-num">阶段 1</div>
+      <div class="phase-title">知识库扩展</div>
+      <div class="phase-desc">为阿斯伯格、普娃编写完整的痛点-需求条目。为学习偏好维度编写"偏好适配指南"——每种偏好如何改变需求的形态。复用现有 ADHD 知识库的结构和格式。</div>
+    </div>
+    <div class="phase-card p2">
+      <div class="phase-num">阶段 2</div>
+      <div class="phase-title">标签体系</div>
+      <div class="phase-desc">为现有 ADHD 知识库的所有条目打上多维标签。建立标签 schema 和标签管理流程。验证标签的覆盖率和准确性——每个条目至少有 child_type、age_group、scenario 三个标签。</div>
+    </div>
+    <div class="phase-card p3">
+      <div class="phase-num">阶段 3</div>
+      <div class="phase-title">选择界面</div>
+      <div class="phase-desc">实现多维复选界面：6 个维度的复选框、必选/可选约束、权重调节。用户勾选后生成变量因子组合，传递给分析引擎。界面需适配移动端。</div>
+    </div>
+    <div class="phase-card p4">
+      <div class="phase-num">阶段 4</div>
+      <div class="phase-title">分析引擎</div>
+      <div class="phase-desc">实现三步分析流程：单维度提取 → 跨维度交叉 → 创意生成。引擎以 AI 为核心，知识库为上下文。输出三层结果：需求本质、解决方案方向、创意需求。支持无知识库条目时的纯推理模式。</div>
+    </div>
+  </div>
+
+  <div class="callout accent2">
+    <p><strong>阶段间的依赖关系：</strong>阶段 1 和阶段 2 可以并行（编写新内容的同时给已有内容打标签）。阶段 3 可以先做一个静态原型（不接引擎，只展示选择界面）。阶段 4 依赖阶段 1-2 的产出作为知识库上下文。建议先用 3-5 个典型组合做端到端验证，再扩展到全量。</p>
+  </div>
+
+  <h3>验收标准</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>阶段</th><th>验收标准</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>阶段 1</td><td>阿斯伯格和普娃各有 ≥ 30 条痛点-需求条目；学习偏好适配指南覆盖 5 种偏好</td></tr>
+        <tr><td>阶段 2</td><td>现有 ADHD 知识库 100% 条目完成标签；标签覆盖率通过抽样校验</td></tr>
+        <tr><td>阶段 3</td><td>用户可以在 30 秒内完成维度选择；界面在手机上可用</td></tr>
+        <tr><td>阶段 4</td><td>对 10 个典型组合的输出通过人工评审（需求本质准确、交叉洞察合理、创意方案可落地）</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<footer>
+  <p>多维需求分析系统 · 需求规格说明 v1.0 · 基于 ADHD 儿童需求本质知识库扩展</p>
+</footer>
+
+</body>
+</html>

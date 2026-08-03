@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阿斯伯格综合征儿童需求本质知识库</title>
+<style>
+  :root {
+    --bg: #FAF8F5;
+    --bg2: #F0EDE8;
+    --ink: #2D2A26;
+    --muted: #7A756D;
+    --rule: #DDD8D0;
+    --accent: #E07A5F;
+    --accent2: #81B29A;
+    --accent3: #5B8DBE;
+    --accent4: #C9A96E;
+    --card-shadow: 0 2px 8px rgba(45,42,38,0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Hero — dark background */
+  .hero {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .hero-inner {
+    position: relative;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 4rem 2rem 3.5rem;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(ellipse at 15% 20%, rgba(224,122,95,0.14) 0%, transparent 45%),
+      radial-gradient(ellipse at 85% 80%, rgba(129,178,154,0.12) 0%, transparent 45%),
+      radial-gradient(ellipse at 50% 50%, rgba(201,169,110,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(224,122,95,0.18);
+    padding: 0.3rem 0.85rem;
+    border-radius: 20px;
+    margin-bottom: 1.1rem;
+  }
+  .hero h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #FAF8F5;
+    margin-bottom: 0.85rem;
+    position: relative;
+    z-index: 1;
+  }
+  .hero p {
+    font-size: 1rem;
+    color: rgba(250,248,245,0.72);
+    max-width: 760px;
+    position: relative;
+    z-index: 1;
+    line-height: 1.85;
+  }
+
+  /* Container */
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+  }
+
+  /* TOC */
+  .toc {
+    background: var(--bg2);
+    border-radius: 12px;
+    padding: 2rem 2.5rem;
+    margin: 2.5rem 0 3rem;
+    border: 1px solid var(--rule);
+  }
+  .toc h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--ink);
+    border: none;
+    padding: 0;
+  }
+  .toc ol {
+    padding-left: 1.5rem;
+    columns: 2;
+    column-gap: 2rem;
+  }
+  .toc li {
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    break-inside: avoid;
+  }
+  .toc a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .toc a:hover { color: var(--ink); text-decoration: underline; }
+  @media (max-width: 640px) { .toc ol { columns: 1; } }
+
+  /* Sections */
+  section {
+    margin-bottom: 3.5rem;
+  }
+  .section-num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--accent);
+  }
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 2rem 0 0.75rem;
+    padding-left: 0.75rem;
+    border-left: 4px solid var(--accent2);
+  }
+  h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 1.25rem 0 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  p {
+    margin-bottom: 1rem;
+    color: var(--ink);
+  }
+
+  /* Intro callout */
+  .intro-callout {
+    background: linear-gradient(135deg, rgba(224,122,95,0.08), rgba(129,178,154,0.08));
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+  }
+  .intro-callout p { margin-bottom: 0.5rem; }
+
+  /* Methodology note */
+  .method-note {
+    background: rgba(91,141,190,0.08);
+    border-left: 4px solid var(--accent3);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+  .method-note strong { color: var(--accent3); }
+
+  /* Data callout */
+  .data-callout {
+    background: linear-gradient(135deg, rgba(201,169,110,0.12), rgba(224,122,95,0.08));
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    margin: 1.5rem 0 2rem;
+  }
+  .data-callout .data-row {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 0.75rem;
+  }
+  .data-callout .data-item {
+    flex: 1;
+    min-width: 180px;
+  }
+  .data-callout .data-num {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+  .data-callout .data-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  /* Table — the core component */
+  .table-wrap {
+    overflow-x: auto;
+    max-height: none;
+    margin: 1rem 0 2rem;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  thead th {
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 700;
+    text-align: left;
+    padding: 0.7rem 0.9rem;
+    border-bottom: 2px solid var(--accent);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+  }
+
+  tbody td {
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: rgba(129,178,154,0.06); }
+
+  /* Column widths */
+  .col-manifest { width: 25%; }
+  .col-pain { width: 35%; }
+  .col-need { width: 40%; }
+  .col-dim { width: 18%; }
+  .col-adhd { width: 41%; }
+  .col-asp { width: 41%; }
+  .col-strength { width: 22%; }
+  .col-ability { width: 33%; }
+  .col-transform { width: 45%; }
+
+  /* Table cell styling */
+  td.manifest {
+    color: var(--ink);
+    font-weight: 600;
+    border-left: 3px solid var(--accent);
+  }
+  td.pain {
+    color: var(--muted);
+  }
+  td.need {
+    color: var(--ink);
+    background: rgba(129,178,154,0.04);
+    font-weight: 600;
+  }
+  td.need::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent2);
+    margin-right: 0.4rem;
+    vertical-align: middle;
+  }
+
+  /* Comparison table cells */
+  td.dim {
+    color: var(--ink);
+    font-weight: 700;
+    border-left: 3px solid var(--accent4);
+    background: rgba(201,169,110,0.05);
+  }
+  td.adhd {
+    color: var(--muted);
+    border-left: 2px solid rgba(91,141,190,0.3);
+  }
+  td.asp {
+    color: var(--ink);
+    border-left: 2px solid rgba(224,122,95,0.3);
+    font-weight: 500;
+  }
+
+  /* Strength table cells */
+  td.strength {
+    color: var(--ink);
+    font-weight: 700;
+    border-left: 3px solid var(--accent2);
+  }
+  td.ability {
+    color: var(--muted);
+  }
+  td.transform {
+    color: var(--ink);
+    background: rgba(129,178,154,0.04);
+    font-weight: 600;
+  }
+  td.transform::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent2);
+    margin-right: 0.4rem;
+    vertical-align: middle;
+  }
+
+  /* Responsive table */
+  @media (max-width: 768px) {
+    table { min-width: 640px; }
+  }
+
+  /* Bullet lists for intro text */
+  .content-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 1.5rem;
+  }
+  .content-list li {
+    position: relative;
+    padding-left: 1.4rem;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+  .content-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* Divider */
+  .divider {
+    border: none;
+    height: 1px;
+    background: var(--rule);
+    margin: 2.5rem 0;
+  }
+
+  /* Principle callout */
+  .principle-callout {
+    background: linear-gradient(135deg, rgba(129,178,154,0.1), rgba(201,169,110,0.1));
+    border: 2px solid var(--accent2);
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 2rem 0;
+    text-align: center;
+  }
+  .principle-callout .label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.75rem;
+  }
+  .principle-callout .text {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* Footer */
+  footer {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 2rem;
+    border-top: 2px solid var(--rule);
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  footer p { color: var(--muted); }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 1.5rem; }
+    .hero-inner { padding: 2.5rem 1.5rem 2.5rem; }
+    .container { padding: 0 1.25rem 3rem; max-width: 100%; }
+    .col-manifest, .col-pain, .col-need,
+    .col-dim, .col-adhd, .col-asp,
+    .col-strength, .col-ability, .col-transform { width: auto; }
+    .toc { padding: 1.5rem; }
+    .data-callout .data-row { flex-direction: column; gap: 1rem; }
+  }
+
+  /* Top Nav */
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .top-nav a {
+    color: rgba(250,248,245,0.55);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.65rem 1rem;
+    white-space: nowrap;
+    transition: color 0.2s, background 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+  .top-nav a:hover {
+    color: var(--bg);
+    background: rgba(255,255,255,0.05);
+  }
+  .top-nav a.active {
+    color: var(--bg);
+    border-bottom-color: var(--accent);
+  }
+  .top-nav .nav-home {
+    font-weight: 700;
+    color: var(--bg);
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Navigation -->
+<nav class="top-nav">
+  <a href="index.html" class="nav-home">&#9664; 知识库首页</a>
+  <a href="adhd-needs-knowledge-base.html">ADHD</a>
+  <a href="asperger-needs-knowledge-base.html" class="active">阿斯伯格</a>
+  <a href="typical-needs-knowledge-base.html">普娃</a>
+  <a href="multidim-needs-spec.html">系统规格</a>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-inner">
+    <span class="hero-tag">知识库 · 需求本质分析</span>
+    <h1>阿斯伯格综合征儿童需求本质知识库</h1>
+    <p>不只是列出"怎么做"，而是拆到需求本质——孩子需要哪种类型的帮助。帮助可以来自人、软件、硬件或环境改造。每一张表都是：外在表现 → 内在痛点 → 需求本质。</p>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- TOC -->
+<nav class="toc">
+  <h2>目录导航</h2>
+  <ol>
+    <li><a href="#s1">核心特征——阿斯伯格与 ADHD 的关键差异</a></li>
+    <li><a href="#s2">课堂听讲</a></li>
+    <li><a href="#s3">写作业与任务执行</a></li>
+    <li><a href="#s4">社交场景</a></li>
+    <li><a href="#s5">情绪管理</a></li>
+    <li><a href="#s6">阅读与写作</a></li>
+    <li><a href="#s7">感官与执行功能</a></li>
+    <li><a href="#s8">认知优势与学习支持转化</a></li>
+  </ol>
+</nav>
+
+<!-- Methodology note -->
+<div class="method-note">
+  <strong>阅读说明：</strong>本知识库的每一张表格都遵循三列结构：<strong>外在表现</strong>（你看到了什么）→ <strong>内在痛点</strong>（孩子卡在哪里）→ <strong>需求本质</strong>（孩子需要什么类型的帮助）。需求本质不指向某个具体做法，而是揭示"帮助可以是什么形态"——它可能来自一个人、一款软件、一件硬件、一套规则、或一种环境改造。
+</div>
+
+<!-- ===== 第一章 ===== -->
+<section id="s1">
+  <div class="section-num">第一章</div>
+  <h2>核心特征——阿斯伯格与 ADHD 的关键差异</h2>
+
+  <div class="intro-callout">
+    <p><strong>阿斯伯格综合征</strong>（Asperger Syndrome）在 DSM-5 中已并入孤独症谱系障碍（ASD），对应 <strong>ASD Level 1</strong>（需要支持）。其核心特征包括：社交沟通困难、狭隘而强烈的特殊兴趣、刻板重复的行为模式、感官敏感或迟钝，以及语言发育无明显迟缓但语用能力受损。</p>
+    <p>与 ADHD 相比，阿斯伯格儿童的困难不在于"注意力的开关"或"冲动的刹车"，而在于<strong>社交信息的直觉解读、灵活切换、感官调节</strong>。两者经常共病，但干预方向有本质区别——下表从三个维度呈现关键差异。</p>
+  </div>
+
+  <h3>ADHD vs 阿斯伯格：三维度差异对比</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="col-dim">对比维度</th>
+          <th class="col-adhd">ADHD</th>
+          <th class="col-asp">阿斯伯格综合征（ASD Level 1）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="dim">执行功能</td>
+          <td class="adhd">启动困难、工作记忆弱、时间感知差、任务切换冲动；核心是"该做的做不了"，执行功能广泛性不足</td>
+          <td class="asp">在结构化、兴趣驱动的任务中执行功能可正常甚至优秀；核心困难在于灵活切换、抽象规划和对"非结构化情境"的应对，而非全面执行功能缺陷</td>
+        </tr>
+        <tr>
+          <td class="dim">社交障碍性质</td>
+          <td class="adhd">社交冲动——插话、打断、过度热情；知道社交规则但"来不及用"，社交动机通常正常甚至过强</td>
+          <td class="asp">社交理解障碍——无法直觉读取社交线索、面部表情、潜台词；社交规则需显性学习而非自然习得，社交动机可能存在但因反复挫败而退缩</td>
+        </tr>
+        <tr>
+          <td class="dim">注意力特点</td>
+          <td class="adhd">注意力容易被外部新刺激"拉走"，难以维持和分配；对低刺激任务尤其困难</td>
+          <td class="asp">注意力可高度集中于特殊兴趣（hyperfocus），但从兴趣中"拉出"极为困难；对非兴趣任务缺乏动机而非注意力本身不足；注意力的"窄化"而非"涣散"</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>共病率数据</h3>
+
+  <div class="data-callout">
+    <p><strong>ADHD 与阿斯伯格 / ASD 的共病率：</strong>研究表明两者在临床样本和社区样本中均有显著共病率，这意味着相当比例的孩子同时面临两类困难，需要复合型支持。</p>
+    <div class="data-row">
+      <div class="data-item">
+        <div class="data-num">53%–78%</div>
+        <div class="data-label">临床样本共病率<br>（ASD 儿童中同时满足 ADHD 诊断标准）</div>
+      </div>
+      <div class="data-item">
+        <div class="data-num">28%–31%</div>
+        <div class="data-label">社区样本共病率<br>（普通人群中两类诊断重叠比例）</div>
+      </div>
+    </div>
+  </div>
+
+  <p>共病意味着：一个阿斯伯格孩子可能同时面临社交理解困难和执行功能困难，两类需求叠加。因此，本知识库在沿用 ADHD 知识库"三列结构"的同时，聚焦于阿斯伯格<strong>特有的需求本质</strong>——社交直觉缺失、感官过载、对可预测性的强烈需要，以及将认知优势转化为学习支持的路径。</p>
+</section>
+
+<hr class="divider">
+
+<!-- ===== 第二章 ===== -->
+<section id="s2">
+  <div class="section-num">第二章</div>
+  <h2>课堂听讲</h2>
+
+  <p>阿斯伯格儿童在课堂上最突出的困难不是"坐不住"，而是<strong>信息处理方式与课堂传递方式之间的错配</strong>。他们可能对特定知识点极度专注，却在社交性课堂互动中迅速过载。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th class="col-manifest">外在表现</th><th class="col-pain">内在痛点</th><th class="col-need">需求本质</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="manifest">容易分心但对特殊兴趣高度专注</td>
+          <td class="pain">注意力不是"不够集中"而是课堂信息和兴趣导向之间难以平衡，大脑的注意力资源天然被兴趣话题锁定</td>
+          <td class="need">注意力任务的结构化与分段化——需要把课堂信息拆成可管理的段落，让兴趣导向和任务导向之间有明确的切换节点</td>
+        </tr>
+        <tr>
+          <td class="manifest">对突发噪音反应强烈</td>
+          <td class="pain">听觉信息被放大，不可预测的声音（警报、椅子拖动、突然喊叫）形成超出阈值的感官压力</td>
+          <td class="need">突发刺激的减少与课堂节奏的可预测化——需要降低不可控声音的出现频率，并提供可预知的课堂节奏信号</td>
+        </tr>
+        <tr>
+          <td class="manifest">难以跟上快速切换的讨论或小组互动</td>
+          <td class="pain">多人社交互动比一对一复杂得多，处理社会信息（谁在说、对谁说、什么意图）的速度有限，信息量超出处理能力</td>
+          <td class="need">慢速、明确、可重复的交流方式——需要降低社交信息的密度和速度，让关键信息有二次获取的途径</td>
+        </tr>
+        <tr>
+          <td class="manifest">无法从字面判断玩笑或比喻，按字面理解</td>
+          <td class="pain">隐喻、讽刺、反语增加了理解负担，大脑默认以字面意义处理语言，缺少自动识别"言外之意"的机制</td>
+          <td class="need">清晰直接的语言及必要的比喻解释——需要交流中减少隐含信息，或在隐喻出现时提供显性的翻译</td>
+        </tr>
+        <tr>
+          <td class="manifest">看似听懂但回答应用时表现不佳</td>
+          <td class="pain">陈述性事实的接收和复述能力强，但理解隐含意义和推理判断困难，"听懂了"和"能用出来"之间存在断层</td>
+          <td class="need">理解程度的检查而非仅复述——需要在"听讲"之后增加理解验证环节，确认是否真正消化而非表面跟从</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== 第三章 ===== -->
+<section id="s3">
+  <div class="section-num">第三章</div>
+  <h2>写作业与任务执行</h2>
+
+  <p>阿斯伯格儿童的作业困难常常表现为<strong>"能做但卡住"</strong>。他们可能对感兴趣的主题写得极为详尽，却在面对开放性、多步骤或需要灵活判断的任务时完全停摆。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th class="col-manifest">外在表现</th><th class="col-pain">内在痛点</th><th class="col-need">需求本质</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="manifest">反复检查修改，难以在"完成"和"完美"间切换</td>
+          <td class="pain">对错误的容忍度极低，不完美会产生强烈的内在挫败感，"差不多就好"的判断标准在大脑中不存在</td>
+          <td class="need">明确的任务完成标准——需要一套清晰定义"什么是够好"的外部标准，帮助从"精修模式"切换到"完成模式"</td>
+        </tr>
+        <tr>
+          <td class="manifest">面对无明确步骤的任务卡住，不知从何开始</td>
+          <td class="pain">抽象概念理解、综合问题解决、自发组织技能是核心弱项，面对"开放式"任务时大脑缺少自动拆解的路径</td>
+          <td class="need">清晰的任务分解、步骤示范和视觉组织工具——需要一种把抽象任务变成可见步骤序列的外部支架</td>
+        </tr>
+        <tr>
+          <td class="manifest">长时间专注感兴趣主题，忽略作业要求</td>
+          <td class="pain">兴趣导向的注意力极为强大，但任务导向的注意力需要外部支持，两者之间缺少自动的平衡机制</td>
+          <td class="need">兴趣与作业任务之间的联系建立——需要一种把孩子的兴趣领域作为桥梁连接到作业要求的转译机制</td>
+        </tr>
+        <tr>
+          <td class="manifest">多步骤任务中容易忘记下一步</td>
+          <td class="pain">工作记忆容量和任务规划能力不足，执行当前步骤时"下一步"的信息被覆盖丢失</td>
+          <td class="need">多步骤拆成小步骤并逐步检查——需要一种外部化的步骤跟踪和进度确认机制，让"下一步"始终可见</td>
+        </tr>
+        <tr>
+          <td class="manifest">作业被要求重写时认为"已完成"不愿继续</td>
+          <td class="pain">完成草稿在心理上已被理解为"任务结束"，重新打开一个已闭环的任务会产生强烈的不合理感</td>
+          <td class="need">"初稿"和"终稿"区别的提前说明——需要在任务开始时就把完整流程（含修改环节）的结构告知孩子</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== 第四章 ===== -->
+<section id="s4">
+  <div class="section-num">第四章</div>
+  <h2>社交场景</h2>
+
+  <p>社交是阿斯伯格儿童最核心、也最容易被误解的困难领域。他们并非"不想社交"，而是<strong>缺少直觉性的社交操作系统</strong>——所有社交规则都需要像学外语一样显性学习。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th class="col-manifest">外在表现</th><th class="col-pain">内在痛点</th><th class="col-need">需求本质</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="manifest">团体环境中退缩沉默，偏好一对一</td>
+          <td class="pain">社交互动的信息量巨大，群体互动中需要同时追踪多人关系、表情、潜台词，迅速消耗认知和情绪资源</td>
+          <td class="need">社交容量压力的减少——需要小群体或结构化社交机会，让社交互动在可承受的信息密度内发生</td>
+        </tr>
+        <tr>
+          <td class="manifest">不理解社交潜规则（轮流说话、观察他人厌倦），可能打断或过度谈论自己兴趣</td>
+          <td class="pain">社交技能不是自然习得的，需要像学习学术知识一样被明确教授，而同伴默认"大家都懂"的规则对孩子是盲区</td>
+          <td class="need">社交规则的直接教授——需要一种把隐性社交规则变成显性、可学习、可练习的知识体系，而非靠观察自然习得</td>
+        </tr>
+        <tr>
+          <td class="manifest">对玩笑讽刺反话理解困难，误解同伴意图</td>
+          <td class="pain">无法用直觉理解社会线索，只能依赖明确规则和字面意义，遇到模糊信息时大脑缺少自动解读层</td>
+          <td class="need">"玩笑"和"认真"、"观点"和"事实"的区分帮助——需要一种在社交误解发生时提供即时语境翻译的支持</td>
+        </tr>
+        <tr>
+          <td class="manifest">被贴上"奇怪""不合群"标签，遭受隐性排斥</td>
+          <td class="pain">社交误解和不同寻常的行为引发同伴焦虑和排斥，反复经历后孩子形成深层的焦虑、挫败和被孤立感</td>
+          <td class="need">班级层面的理解与接纳教育——需要一种改变同伴认知和互动氛围的系统化干预，而非仅针对阿斯伯格孩子个体</td>
+        </tr>
+        <tr>
+          <td class="manifest">冲突中充当"执法者"，指责别人而非寻求调解</td>
+          <td class="pain">对规则极为敏感且坚持严格遵守，但缺乏处理冲突的灵活方式，遇到他人违规时只能用"举报/指责"来应对</td>
+          <td class="need">明确的求助机制和冲突解决步骤——需要一套清晰的、可操作的冲突处理流程替代孩子自发的"执法"反应</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== 第五章 ===== -->
+<section id="s5">
+  <div class="section-num">第五章</div>
+  <h2>情绪管理</h2>
+
+  <p>阿斯伯格儿童的情绪困难不是"脾气差"，而是<strong>情绪负荷的累积和调节能力的结构性不足</strong>。不可预测性、感官过载和持续的社交伪装共同构成了巨大的隐性压力。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th class="col-manifest">外在表现</th><th class="col-pain">内在痛点</th><th class="col-need">需求本质</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="manifest">因规则改变、计划调整或环境变化表现强烈焦虑</td>
+          <td class="pain">不可预测性带来强烈不安，大脑依赖结构化环境提供安全感，一旦结构被打破，焦虑迅速超出承受范围</td>
+          <td class="need">变化的提前预告与突发改变的减少——需要一种在任何变化发生前就传达信息的前瞻性沟通机制</td>
+        </tr>
+        <tr>
+          <td class="manifest">课堂或家庭中出现情绪失控（meltdown）</td>
+          <td class="pain">感官、情绪和认知负荷超过承受范围后，情绪调节系统崩溃，这不是"发脾气"而是神经系统过载后的非自愿反应</td>
+          <td class="need">预警信号的识别及预防和恢复空间的提供——需要在崩溃前捕捉早期信号并提供降负荷的物理和心理空间</td>
+        </tr>
+        <tr>
+          <td class="manifest">难以识别和表达当前情绪状态</td>
+          <td class="pain">情绪觉察滞后于情绪发生，孩子不知道"我现在怎么了"，缺少把内在感受转化为语言标签的内部通道</td>
+          <td class="need">情绪的命名与情绪标签的建立——需要一种把抽象的内在感受翻译成具体可指认的词汇的外部辅助</td>
+        </tr>
+        <tr>
+          <td class="manifest">对挫折反应强烈，以愤怒、退缩或过度辩解应对</td>
+          <td class="pain">对自身和他人意图的判断不够灵活，容易把意外事件理解为恶意，"他故意的"这种归因加剧了情绪反应</td>
+          <td class="need">明确的应对流程及事后自我责备的减少——需要一套在挫折发生时可直接调用的标准化应对步骤</td>
+        </tr>
+        <tr>
+          <td class="manifest">放学回家后情绪崩溃更明显</td>
+          <td class="pain">全天保持社交警觉和"伪装正常"的适应行为消耗了大量精力，到家后资源耗尽，积压的压力集中释放</td>
+          <td class="need">每天固定的恢复时间——需要一种降低持续社交压力、允许"卸下面具"的低压过渡时段</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== 第六章 ===== -->
+<section id="s6">
+  <div class="section-num">第六章</div>
+  <h2>阅读与写作</h2>
+
+  <p>阿斯伯格儿童在语言学习上呈现独特的<strong>"能力不对称"</strong>——表面上的语言能力（词汇量、朗读流利度、事实记忆）可能远超同龄人，但深层语用和推理能力却存在显著缺口。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th class="col-manifest">外在表现</th><th class="col-pain">内在痛点</th><th class="col-need">需求本质</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="manifest">能流利朗读但难以理解隐含意义、人物动机或主题</td>
+          <td class="pain">字面解码能力强但推理判断和抽象理解弱，"读了"和"懂了"之间缺少自动的深层加工层</td>
+          <td class="need">阅读策略和文本结构的显性教授——需要一种把隐含意义、推理路径变成可见、可教的显性方法的支架</td>
+        </tr>
+        <tr>
+          <td class="manifest">写作时难以组织结构，内容偏题或过于细节化</td>
+          <td class="pain">系统化思维能力强但"从整体到局部"的写作组织需要支持，大脑倾向于从细节入手而非先搭建框架</td>
+          <td class="need">图形组织器的使用——需要一种可视化的写作框架工具，帮助先建立结构再填充细节</td>
+        </tr>
+        <tr>
+          <td class="manifest">难以区分"故事中的事实"和"自己知道的事实"</td>
+          <td class="pain">知识记忆能力极强但区分外部信息（文本所述）和内部经验（自己已知）的边界模糊，两类信息在记忆中融合</td>
+          <td class="need">信息来源和角色立场的明确标注——需要一种帮助区分"谁说的""从哪来的"的信息溯源机制</td>
+        </tr>
+        <tr>
+          <td class="manifest">写作初稿后不愿修改，认为"已完成"</td>
+          <td class="pain">已完成的任务在心理上形成闭环，重新打开一个"已经结束"的过程产生强烈的完成感冲突</td>
+          <td class="need">"初稿—修改—终稿"流程的明确化——需要在写作任务开始时就把多阶段流程作为整体结构呈现</td>
+        </tr>
+        <tr>
+          <td class="manifest">对特定领域有远超同龄人的知识储备</td>
+          <td class="pain">兴趣驱动的深度学习能力极强，但这种能力被困在狭窄的兴趣范围内，难以自动迁移到其他学习领域</td>
+          <td class="need">兴趣领域作为学习桥梁和动机来源——需要一种把深度兴趣的能力转化为通用学习资源的转译通道</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== 第七章 ===== -->
+<section id="s7">
+  <div class="section-num">第七章</div>
+  <h2>感官与执行功能</h2>
+
+  <p>感官过载和执行灵活性的不足是阿斯伯格儿童日常运转中最隐性但最高频的障碍。这些困难不像社交问题那样被看见，却持续消耗着孩子的认知资源。</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th class="col-manifest">外在表现</th><th class="col-pain">内在痛点</th><th class="col-need">需求本质</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="manifest">对声音、气味、触感、光线或颜色过度敏感</td>
+          <td class="pain">感官信息被神经系统放大，普通人觉得正常的教室噪音、荧光灯光、衣物标签触感对孩子来说都是强烈的负担</td>
+          <td class="need">感官调节支持和环境调整——需要降低环境中感官刺激的强度，或提供个人化的感官过滤手段</td>
+        </tr>
+        <tr>
+          <td class="manifest">身体协调性可能笨拙（写字、球类、平衡）</td>
+          <td class="pain">运动协调发展可能与认知发展不同步，精细动作和大动作的 planning 存在差异，影响书写和体育表现</td>
+          <td class="need">体育和活动中的差异化支持——需要根据孩子的实际运动能力调整任务要求和参与方式</td>
+        </tr>
+        <tr>
+          <td class="manifest">对秩序、规则和固定流程有强烈需求</td>
+          <td class="pain">秩序感提供安全感和可预测性，混乱和无序直接引发焦虑，大脑依赖固定结构来降低环境的不确定性</td>
+          <td class="need">课堂和任务结构的一致性——需要一种尽量保持日常流程和任务结构稳定的环境设计</td>
+        </tr>
+        <tr>
+          <td class="manifest">难以从兴趣话题切换到其他话题</td>
+          <td class="pain">思维惯性较强，大脑在兴趣话题上形成的认知"动量"难以刹车，转换任务需要比常人更多的认知努力</td>
+          <td class="need">过渡提示和明确的任务切换信号——需要一种在切换前发出预警、并在切换时提供明确信号的机制</td>
+        </tr>
+        <tr>
+          <td class="manifest">难以从错误中学习并调整策略</td>
+          <td class="pain">对失败的适应性弱，容易坚持已经证明无效的旧方法，大脑缺少"这次不行→换个方式"的自动调整回路</td>
+          <td class="need">支持性反馈和逐步调整机制——需要一种在不引发挫败感的前提下引导策略调整的反馈方式</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== 第八章 ===== -->
+<section id="s8">
+  <div class="section-num">第八章</div>
+  <h2>认知优势与学习支持转化</h2>
+
+  <div class="intro-callout">
+    <p>阿斯伯格儿童不只是"有困难的孩子"。他们的认知风格中蕴含着<strong>独特的优势</strong>——这些优势一旦被识别并转化为学习支持路径，就能成为强大的学习资源。本章不是"短板清单"，而是"优势转译指南"。</p>
+    <p>核心理念：不要试图把阿斯伯格孩子"修"成普通孩子，而是<strong>把他们的认知特征转化为可用的学习通道</strong>。</p>
+  </div>
+
+  <h3>六种认知优势及其学习支持转化方向</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="col-strength">认知优势</th>
+          <th class="col-ability">内在能力本质</th>
+          <th class="col-transform">学习支持转化方向</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="strength">细节关注</td>
+          <td class="ability">对局部信息的捕捉能力远超同龄人，能注意到他人忽略的细微模式和差异</td>
+          <td class="transform">检查校对与质量控制——可转化为审校、编辑、数据核查等需要高精度的工作能力</td>
+        </tr>
+        <tr>
+          <td class="strength">模式识别</td>
+          <td class="ability">天然擅长在看似无关的信息间发现规律和结构，以系统化方式理解世界</td>
+          <td class="transform">数学、科学、编程语言中的规律发现——可转化为抽象模式处理和逻辑推导领域的核心竞争力</td>
+        </tr>
+        <tr>
+          <td class="strength">特定领域深度兴趣</td>
+          <td class="ability">对兴趣领域能投入超常的专注和深度，积累远超同龄人的知识储备</td>
+          <td class="transform">学习动机、写作素材、项目式学习——可将深度兴趣作为驱动整体学习的发动机和素材库</td>
+        </tr>
+        <tr>
+          <td class="strength">系统化思维</td>
+          <td class="ability">倾向于用规则、输入输出、因果链条来理解事物，天然具备工程化思考倾向</td>
+          <td class="transform">逻辑推理、问题解决、流程设计——可转化为需要系统性规划的学科和任务执行能力</td>
+        </tr>
+        <tr>
+          <td class="strength">事实记忆</td>
+          <td class="ability">对事实性信息的长期记忆能力突出，尤其在与兴趣相关的领域</td>
+          <td class="transform">知识检索、事实核对、专题研究——可转化为需要大量信息存储和精准调用的研究型能力</td>
+        </tr>
+        <tr>
+          <td class="strength">诚实与规则感</td>
+          <td class="ability">对诚实和规则有天然的坚持，不擅长也不倾向于社交操控</td>
+          <td class="transform">班级规则建设、合作学习中的角色分配——可转化为维护公平和规则的同伴角色价值</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="principle-callout">
+    <div class="label">核心原则</div>
+    <div class="text">将"狭隘兴趣"转化为"深度学习资源"<br>——不是消除兴趣的窄度，而是拓宽兴趣的出口</div>
+  </div>
+
+  <p>这一原则的含义是：阿斯伯格儿童的特殊兴趣不是需要被"纠正"的"狭隘"，而是一种<strong>高密度的学习能量</strong>。帮助的形态不是把兴趣"拓宽"到普通孩子的范围，而是为这种深度能量提供更多的<strong>出口和连接点</strong>——让兴趣驱动的事实记忆变成写作素材，让模式识别能力变成数学思维，让系统化思维变成项目执行力。当兴趣的能量有了多条出口，"狭隘"自然就变成了"专深"。</p>
+</section>
+
+</div><!-- /container -->
+
+<footer>
+  <p>阿斯伯格综合征儿童需求本质知识库 · 多维需求分析系统知识库组成部分</p>
+  <p style="margin-top:0.5rem; font-size:0.8rem; color:var(--rule);">外在表现 → 内在痛点 → 需求本质 · 帮助可以来自人、软件、硬件、规则或环境改造</p>
+</footer>
+
+</body>
+</html>
